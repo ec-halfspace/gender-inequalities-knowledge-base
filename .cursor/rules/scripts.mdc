@@ -1,0 +1,40 @@
+---
+description: CLI scripts rules for the gender inequalities knowledge base
+globs: ["scripts/**/*.ts", "scripts/**/*.js"]
+alwaysApply: false
+---
+
+# Scripts Rules
+
+## Stack
+TypeScript (Node.js). Three scripts, one job each:
+
+| Script | Trigger | Job |
+|---|---|---|
+| `scripts/ingest.ts` | `npx ts-node scripts/ingest.ts` | Process everything new in `raw/` |
+| `scripts/lint_wiki.ts` | on demand | Health-check `wiki/` |
+| `scripts/generate_slides.ts` | on demand | Output a Reveal.js deck |
+
+## Ingest Script
+Reads `raw/_to_ingest.md` (list of URLs/paths), processes each, then clears the queue.
+Follows the ingestion sequence in @wiki.mdc.
+
+## Lint Script
+Flags and reports (never auto-fixes):
+- Concept files with no linked studies
+- Study files with missing required metadata fields
+- Statistics with year ≤ 2019 (flag as potentially stale)
+- Studies referenced in concepts but missing from `wiki/studies/`
+
+## Error Handling
+```ts
+// Always explicit errors — no silent failures
+if (!slug) throw new Error(`Cannot derive slug from filename: ${filename}`)
+```
+
+## Output
+Scripts print a structured summary to stdout:
+```
+[ingest] Added: 2 studies, updated: 3 concepts, index: updated
+[lint]   Warnings: 4 | Errors: 1
+```

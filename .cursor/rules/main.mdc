@@ -1,0 +1,25 @@
+---
+description: Core project context for the gender inequalities knowledge base
+alwaysApply: true
+---
+
+# Gender Inequalities Knowledge Base
+
+## Purpose
+LLM-maintained knowledge base on workplace gender inequalities (economics + sociology research).
+Three outputs: **wiki** (markdown), **dashboard** (Next.js/Vercel), **slides** (Reveal.js).
+
+## Repo Layout
+```
+raw/          # Human drops sources here — never touch wiki/ directly
+wiki/         # LLM writes and maintains entirely
+dashboard/    # Next.js app reading wiki/ as content layer
+slides/       # Generated Reveal.js .html decks
+scripts/      # CLI tools: ingest, lint, generate_slides
+```
+
+## Core Rules
+- `raw/` → human only. `wiki/` → LLM only. Never reverse this.
+- Every ingestion must update: study file → concept files → `_index.md`.
+- Cite everything. Distinguish correlation/causation. Flag contested evidence.
+- After every ingestion, suggest 2–3 follow-up studies or concepts to enrich.

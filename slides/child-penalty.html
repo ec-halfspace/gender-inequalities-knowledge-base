@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Child Penalty — Gender & the Workplace</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent: #a100ff;
+      --accent-light: #c84dff;
+      --muted: #888;
+      --card-bg: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1);
+    }
+
+    .reveal, .reveal h1, .reveal h2, .reveal h3, .reveal p, .reveal li {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .reveal .slides section {
+      text-align: left;
+    }
+
+    /* ── Title slide ── */
+    .title-slide {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      padding: 0 20px;
+    }
+    .title-slide .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+    }
+    .title-slide h1 {
+      font-size: 3.4rem !important;
+      font-weight: 900 !important;
+      line-height: 1.05 !important;
+      margin: 0 0 1.2rem !important;
+      color: #fff;
+    }
+    .title-slide .subtitle {
+      font-size: 1.15rem;
+      color: #ccc;
+      font-weight: 300;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+    .title-slide .meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .accent-bar {
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      margin-bottom: 1.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      background: linear-gradient(135deg, #1a001a 0%, #0d000d 100%);
+    }
+    .section-header .section-num {
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--accent);
+      opacity: 0.25;
+      line-height: 1;
+      margin-bottom: 0;
+    }
+    .section-header h2 {
+      font-size: 2.2rem !important;
+      font-weight: 700 !important;
+      margin-top: -0.5rem !important;
+      color: #fff;
+    }
+
+    /* ── Big stat ── */
+    .big-stat {
+      font-size: 5.5rem;
+      font-weight: 900;
+      color: var(--accent-light);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 1.1rem;
+      color: #ddd;
+      font-weight: 400;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+    .stat-source {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Cards ── */
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+    .cards.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .card .card-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--accent-light);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .card .card-label {
+      font-size: 0.82rem;
+      color: #ddd;
+      line-height: 1.4;
+    }
+    .card .card-source {
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .card.highlight {
+      border-color: var(--accent);
+      background: rgba(161,0,255,0.08);
+    }
+
+    /* ── Slide layout helpers ── */
+    .slide-title {
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: var(--accent-light) !important;
+      margin-bottom: 1.4rem !important;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* ── Timeline / mechanism list ── */
+    .mech-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .mech-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #ddd;
+      line-height: 1.5;
+    }
+    .mech-list li:last-child { border-bottom: none; }
+    .mech-list .icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .mech-list .mech-num {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      flex-shrink: 0;
+      min-width: 36px;
+    }
+
+    /* ── Country comparison ── */
+    .country-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .country-name {
+      font-size: 0.8rem;
+      color: #ccc;
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 18px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--accent);
+      transition: width 0.5s;
+    }
+    .bar-fill.low { background: #4caf91; }
+    .bar-fill.mid { background: #f59e0b; }
+    .bar-fill.high { background: #ef4444; }
+    .bar-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ── Callout box ── */
+    .callout {
+      background: rgba(161,0,255,0.1);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+    .callout strong { color: #fff; }
+
+    /* ── Takeaway slide ── */
+    .takeaway-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: tk;
+    }
+    .takeaway-list li {
+      counter-increment: tk;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: #ddd;
+      line-height: 1.55;
+    }
+    .takeaway-list li:last-child { border-bottom: none; }
+    .takeaway-list li::before {
+      content: counter(tk);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent-light);
+      flex-shrink: 0;
+      min-width: 28px;
+      line-height: 1.2;
+    }
+
+    /* ── Source footer ── */
+    .sources {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.6rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Overrides ── */
+    .reveal h2 { text-align: left; }
+    .reveal ul { margin-left: 0; }
+    .reveal .progress { color: var(--accent); }
+    .reveal .controls { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 1: Title                              -->
+<!-- ─────────────────────────────────────────── -->
+<section class="title-slide" data-background-color="#0d000d">
+  <div class="eyebrow">Gender & the Workplace · Evidence Series</div>
+  <div class="accent-bar"></div>
+  <h1>The Child<br>Penalty</h1>
+  <p class="subtitle">
+    Why the gender pay gap is, at its core,<br>a parenthood problem — and what the data tells us about fixing it.
+  </p>
+  <p class="meta">Based on peer-reviewed research · April 2026</p>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 2: The hook                           -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">The core finding</p>
+
+  <div class="two-col" style="align-items: center;">
+    <div>
+      <span class="big-stat">+⅔</span>
+      <p class="stat-label">
+        of the entire gender earnings gap in the United States is explained by one single factor:<br>
+        <strong style="color:#fff;">the differential impact of children on mothers vs. fathers.</strong>
+      </p>
+      <p class="stat-source">Cortés & Pan, Journal of Economic Literature, 2023</p>
+    </div>
+    <div>
+      <div class="card highlight">
+        <div class="card-num">20%</div>
+        <div class="card-label">long-run earnings gap created between mothers and fathers after a first child — driven by hours, participation, and wages</div>
+        <div class="card-source">Kleven, Landais & Søgaard, AEJ Applied, 2019 · Danish administrative data</div>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <div class="card-num">0%</div>
+        <div class="card-label">impact of 60 years of parental leave and childcare expansions on gender earnings convergence in Austria</div>
+        <div class="card-source">Kleven et al., AEJ Economic Policy, 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 3: What happens at childbirth         -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">What happens when a first child arrives</p>
+
+  <ul class="mech-list">
+    <li>
+      <span class="mech-num">−20%</span>
+      <div>
+        <strong style="color:#fff;">Earnings gap opens within the first year</strong> and does not close over time. Men's careers are unaffected — or improve.
+        <div style="font-size:0.65rem; color: var(--muted); margin-top:4px;">Kleven, Landais & Søgaard, 2019 · Denmark</div>
+      </div>
+    </li>
+    <li>
+      <span class="icon">⏱</span>
+      <div>
+        <strong style="color:#fff;">Hours.</strong> Mothers cut working hours sharply. Fathers do not, and in some contexts increase them.
+      </div>
+    </li>
+    <li>
+      <span class="icon">🚪</span>
+      <div>
+        <strong style="color:#fff;">Participation.</strong> Mothers are significantly more likely to exit the labor market, temporarily or permanently.
+      </div>
+    </li>
+    <li>
+      <span class="icon">🏢</span>
+      <div>
+        <strong style="color:#fff;">Job switching.</strong> Mothers move to more flexible — but lower-paying — occupations, sectors, and firms. Even conditional on hours and experience, their wages fall.
+      </div>
+    </li>
+    <li>
+      <span class="icon">📈</span>
+      <div>
+        <strong style="color:#fff;">The fatherhood premium persists through a lifetime.</strong> Fathers sustain ~7 additional log points in earnings per child regardless of the child's age.
+        <div style="font-size:0.65rem; color: var(--muted); margin-top:4px;">Olivetti, Kerr & Goldin, Journal of Economic Dynamics and Control, 2024 · US longitudinal data</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 4: It's not biology                   -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">A common objection — answered by data</p>
+
+  <div class="two-col">
+    <div>
+      <h2 style="font-size:1.6rem; font-weight:700; margin-bottom: 1rem; color:#fff;">
+        "Isn't this just biology?"
+      </h2>
+      <p style="font-size:0.88rem; color:#ccc; line-height:1.6; margin-bottom:1rem;">
+        Breastfeeding, maternal bonding, hormones — intuitive explanations for why mothers step back.
+      </p>
+      <p style="font-size:0.88rem; color:#ccc; line-height:1.6;">
+        Researchers tested this directly by comparing biological and <strong style="color:#fff;">adoptive families</strong>, where biology plays no role.
+      </p>
+    </div>
+    <div>
+      <div class="card highlight" style="margin-bottom: 14px;">
+        <div style="font-size:1rem; font-weight:700; color:#fff; margin-bottom:8px;">The finding</div>
+        <div class="card-label">
+          Biological and adoptive mothers show <strong style="color: var(--accent-light);">virtually identical long-run child penalties.</strong>
+          <br><br>
+          Short-run differences exist (consistent with breastfeeding) but disappear within 1–2 years.
+        </div>
+        <div class="card-source">Kleven, Landais & Søgaard, AER: Insights, 2021 · 40 years of Danish adoption data</div>
+      </div>
+
+      <div class="callout">
+        <strong>Implication for employers:</strong> the penalty is driven by <strong>norms, institutions, and incentive structures</strong> — all of which organizations can influence.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 5: Global comparison                  -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">The penalty is large — but it varies enormously across countries</p>
+  <p style="font-size:0.8rem; color: var(--muted); margin-bottom: 1.2rem;">Employment penalty for mothers vs. fathers after a first child (percentage points) · Child Penalty Atlas, Kleven et al.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="country-row"><span class="country-name">🇳🇴 Norway</span><div class="bar-track"><div class="bar-fill low" style="width:6%"></div></div><span class="bar-val">3%</span></div>
+      <div class="country-row"><span class="country-name">🇸🇪 Sweden</span><div class="bar-track"><div class="bar-fill low" style="width:18%"></div></div><span class="bar-val">9%</span></div>
+      <div class="country-row"><span class="country-name">🇩🇰 Denmark</span><div class="bar-track"><div class="bar-fill low" style="width:28%"></div></div><span class="bar-val">14%</span></div>
+      <div class="country-row"><span class="country-name">🇺🇸 United States</span><div class="bar-track"><div class="bar-fill mid" style="width:50%"></div></div><span class="bar-val">25%</span></div>
+      <div class="country-row"><span class="country-name">🇫🇷 France</span><div class="bar-track"><div class="bar-fill mid" style="width:50%"></div></div><span class="bar-val">25%</span></div>
+      <div class="country-row"><span class="country-name">🇬🇧 United Kingdom</span><div class="bar-track"><div class="bar-fill mid" style="width:68%"></div></div><span class="bar-val">34%</span></div>
+    </div>
+    <div>
+      <div class="country-row"><span class="country-name">🇩🇪 Germany</span><div class="bar-track"><div class="bar-fill high" style="width:82%"></div></div><span class="bar-val">41%</span></div>
+      <div class="country-row"><span class="country-name">🇯🇵 Japan</span><div class="bar-track"><div class="bar-fill high" style="width:88%"></div></div><span class="bar-val">44%</span></div>
+      <div class="country-row"><span class="country-name">🇰🇷 South Korea</span><div class="bar-track"><div class="bar-fill high" style="width:98%"></div></div><span class="bar-val">49%</span></div>
+      <div class="country-row"><span class="country-name">🇨🇿 Czech Rep.</span><div class="bar-track"><div class="bar-fill high" style="width:100%"></div></div><span class="bar-val">50%</span></div>
+
+      <div class="callout" style="margin-top: 18px;">
+        The <strong>10× variation</strong> between Norway and Czech Republic proves the penalty is <strong>not inevitable</strong> — it responds to policy and culture.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 6: Standard policy doesn't fix it     -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">What doesn't work — and why it matters for your DE&I strategy</p>
+
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom: 14px;">
+        <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color: var(--muted); margin-bottom:8px;">The assumption</div>
+        <div class="card-label" style="font-size:0.9rem;">More parental leave + more subsidized childcare = gender pay gap closes.</div>
+      </div>
+      <div class="card highlight">
+        <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color: var(--muted); margin-bottom:8px;">The data</div>
+        <div class="card-label" style="font-size:0.9rem;">
+          Austria expanded parental leave and childcare continuously for <strong style="color:#fff;">60 years</strong>. Researchers studied every single reform since the 1950s.
+          <br><br>
+          Effect on the gender earnings gap: <strong style="color: var(--accent-light);">virtually zero.</strong>
+        </div>
+        <div class="card-source">Kleven et al., AEJ Economic Policy, 2024</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.85rem; color:#ccc; line-height:1.65; margin-bottom:1rem;">
+        The reason: the penalty isn't primarily about <em>time away</em> from work. It's about the <strong style="color:#fff;">flexibility premium</strong> — the fact that high-earning careers are structured to penalize non-linear trajectories.
+      </p>
+      <p style="font-size:0.85rem; color:#ccc; line-height:1.65; margin-bottom:1rem;">
+        Mothers trade wages for workplace flexibility, regardless of how much formal leave policy provides.
+      </p>
+      <p style="font-size:0.85rem; color:#ccc; line-height:1.65;">
+        It is also self-reinforcing: daughters of mothers who experienced large penalties inherit more traditional labor market behavior.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 7: What actually works                -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">What the evidence points to instead</p>
+
+  <div class="cards cols-3">
+    <div class="card">
+      <div style="font-size:1.8rem; margin-bottom:10px;">⚖️</div>
+      <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:8px;">Mandatory paternity leave</div>
+      <div class="card-label">Policies that require fathers to take leave — not optional "daddy leave" — are associated with smaller penalties. The goal: normalize career interruption as gender-neutral.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:1.8rem; margin-bottom:10px;">🕐</div>
+      <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:8px;">Flatten the flexibility premium</div>
+      <div class="card-label">Organizations that restructure high-skill roles to reduce penalties for non-linear schedules show larger gender pay convergence. The problem is how jobs are designed, not just how leave is allocated.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:1.8rem; margin-bottom:10px;">📊</div>
+      <div style="font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:8px;">Measure the penalty internally</div>
+      <div class="card-label">The child penalty can be estimated from HR data by tracking earnings trajectories around parental leave events — for both men and women. What gets measured gets managed.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 20px;">
+    <strong>The Nordics show it is possible:</strong> Norway's employment child penalty is just 3% — vs. 25% in the US and 41% in Germany — driven by decades of policies that changed how <em>both parents</em> experience parenthood at work.
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 8: Key takeaways                      -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">Key takeaways</p>
+
+  <ol class="takeaway-list">
+    <li>
+      <strong style="color:#fff;">The gender pay gap is, overwhelmingly, a parenthood gap.</strong>
+      Children explain more than two-thirds of the gender earnings gap in the US. Closing the gap without addressing parenthood is not achievable.
+    </li>
+    <li>
+      <strong style="color:#fff;">It is not biology — it is structure.</strong>
+      Biological and adoptive mothers face identical long-run penalties. The cause is how organizations and labor markets are designed, not maternal instinct.
+    </li>
+    <li>
+      <strong style="color:#fff;">Standard DE&I policy (more leave, more childcare) is necessary but insufficient.</strong>
+      60 years of Austrian evidence show near-zero effect on earnings convergence. The root cause is the flexibility premium embedded in career structures.
+    </li>
+    <li>
+      <strong style="color:#fff;">The penalty varies 10× across countries — it is not inevitable.</strong>
+      Norway: 3%. Czech Republic: 50%. Culture and institutional design are decisive.
+    </li>
+    <li>
+      <strong style="color:#fff;">Employers can act — independently of national policy.</strong>
+      Measuring internal child penalties, normalizing paternity leave, and redesigning high-skill careers around flexibility are levers organizations control directly.
+    </li>
+  </ol>
+</section>
+
+<!-- ─────────────────────────────────────────── -->
+<!-- SLIDE 9: Sources                            -->
+<!-- ─────────────────────────────────────────── -->
+<section data-background-color="#0d000d">
+  <p class="slide-title">Sources</p>
+
+  <div style="font-size:0.72rem; color: #aaa; line-height:2;">
+    <p>Kleven H., Landais C. & Søgaard J.E. (2019). <em>Children and Gender Inequality: Evidence from Denmark.</em> AEJ Applied Economics 11(4).</p>
+    <p>Kleven H., Landais C. & Søgaard J.E. (2021). <em>Does Biology Drive Child Penalties? Evidence from Biological and Adoptive Families.</em> AER: Insights 3(2).</p>
+    <p>Kleven H., Landais C., Posch J., Steinhauer A. & Zweimüller J. (2024). <em>Do Family Policies Reduce Gender Inequality? Evidence from 60 Years of Policy Experimentation.</em> AEJ Economic Policy 16(2).</p>
+    <p>Cortés P. & Pan J. (2023). <em>Children and the Remaining Gender Gaps in the Labor Market.</em> Journal of Economic Literature 61(4).</p>
+    <p>Olivetti C., Kerr S.P. & Goldin C. (2024). <em>The Parental Pay Gap over the Life Cycle: Children, Jobs, and Labor Supply.</em> Journal of Economic Dynamics and Control 169.</p>
+    <p>Kleven H. et al. <em>Child Penalty Atlas.</em> childpenaltyatlas.org (accessed April 2026).</p>
+  </div>
+</section>
+
+</div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    width: 1100,
+    height: 650,
+    margin: 0.06,
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+---
+description: Wiki schema and ingestion rules for gender inequalities knowledge base
+globs: ["wiki/**/*.md", "raw/**/*"]
+alwaysApply: false
+---
+
+# Wiki Rules
+
+## Guardrail — full text required
+
+**Never create a `wiki/studies/<slug>.md` file unless a corresponding `raw/extracted/<slug>.md` file exists with the full text of the paper.**
+
+- Training knowledge, abstracts, or web searches are NOT sufficient sources for a study file.
+- If a source was not extracted (i.e. no file in `raw/extracted/`), do not create a study entry. Instead, add it to `raw/unfetchable.md` and warn the user.
+- If asked to process multiple papers and some are missing from `raw/extracted/`, create files only for those that are present, and return a warning listing the ones skipped.
+
+## Ingestion Sequence (always in this order)
+1. Check `raw/extracted/` — only process papers that have a file there
+2. Create/update `wiki/studies/<slug>.md` for each extracted paper
+3. Update all relevant `wiki/concepts/<slug>.md` — create if missing
+4. Update `wiki/_index.md`
+5. Report what changed + list any skipped sources + suggest 2–3 follow-ups
+
+## Study File Schema
+```markdown
+# [Title]
+
+## Metadata
+- **Authors:** ...
+- **Year:** ...
+- **Source:** [journal / URL]
+- **Type:** [RCT | observational | meta-analysis | dataset | report]
+- **Geography:** ...
+
+## Key Findings
+- [bullet per finding]
+
+## Methodology
+[1–2 sentences]
+
+## Data & Numbers
+[Key stats with units and context]
+
+## Linked Concepts
+- [[concept-slug]]
+
+## Raw Source
+[path or URL]
+```
+
+## Concept File Schema
+```markdown
+# [Concept]
+
+## Definition
+[1–2 sentences, jargon-free]
+
+## What the Evidence Says
+[Synthesis across studies. Use [[study-slug]] links. Note consensus vs debate.]
+
+## Key Statistics
+[Most important numbers, sourced and dated]
+
+## Mechanisms
+[Why this exists, per research]
+
+## Policy Implications
+[What interventions work]
+
+## Linked Studies
+- [[study-slug]]
+
+## Last Updated
+[Date + what changed]
+```
+
+## _index.md Format
+Two sections only:
+- **Concepts:** `- [[slug]] — one-sentence summary`
+- **Studies:** `- [[slug]] — Author, Year: one key finding`
+
+## Tone
+- Rigorous but accessible — no unexplained jargon
+- Never editorialize; represent research faithfully
+- If source is ambiguous or paywalled, ask before writing

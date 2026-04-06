@@ -1,0 +1,43 @@
+---
+description: Slide generation rules for gender inequalities presentations
+globs: ["slides/**/*", "scripts/generate_slides*"]
+alwaysApply: false
+---
+
+# Slides Rules
+
+## Output Format
+Single self-contained Reveal.js `.html` file per presentation.
+No external dependencies — must work offline.
+Filename: `slides/<audience>-<topic>-<year>.html`
+Example: `slides/accenture-pay-gap-2025.html`
+
+## Generation Process
+1. Read relevant `wiki/concepts/` and `wiki/studies/` files — see @wiki/_index.md
+2. Select findings appropriate for the specified audience
+3. Output one `.html` file using the structure below
+
+## Slide Structure
+```
+1. Title slide — topic + event name
+2–N. Content slides — one key idea each
+N+1. Sources — cite all wiki studies used
+```
+
+## Content Rules
+- One key idea per slide
+- Lead with a striking statistic, follow with 1-sentence context
+- Minimal text — speaker provides the words
+- Never editorialize — present findings as evidence, not argument
+
+## HTML Template
+```html
+<section>
+  <h2>Statistic or claim</h2>
+  <p>One sentence of context. <small>Source, Year</small></p>
+</section>
+```
+
+## Theme
+Use Reveal.js built-in `white` or `black` theme. No custom fonts or images unless
+explicitly requested. Clean > flashy.

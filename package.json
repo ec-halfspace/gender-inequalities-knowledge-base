@@ -1,0 +1,19 @@
+{
+  "name": "gender-inequalities-knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "ingest": "ts-node scripts/ingest.ts",
+    "lint:wiki": "ts-node scripts/lint_wiki.ts",
+    "slides": "ts-node scripts/generate_slides.ts"
+  },
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pdf-parse": "^1.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}

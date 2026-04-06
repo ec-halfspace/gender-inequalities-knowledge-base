@@ -1,0 +1,43 @@
+---
+description: Dashboard rules for the gender inequalities Next.js public website
+globs: ["dashboard/**/*.ts", "dashboard/**/*.tsx", "dashboard/**/*.js", "dashboard/**/*.jsx"]
+alwaysApply: false
+---
+
+# Dashboard Rules
+
+## Stack
+Next.js (App Router) + TypeScript + Tailwind CSS.
+Use `next-mdx-remote` or `contentlayer` to read `wiki/` markdown as content.
+**No database. No CMS. Markdown is the data layer.**
+
+## Deployment
+Vercel. All pages must be statically generated (`generateStaticParams`).
+`git push main` = deploy. No other steps.
+
+## Page Priority (build in order)
+1. `/` — headline stats, site intro
+2. `/concepts` — browsable concept list
+3. `/studies` — filterable study list (year, geography, type)
+4. `/concepts/[slug]` — rendered concept page
+5. `/studies/[slug]` — rendered study page
+
+## Design Principles
+- Mobile-first. Lead with numbers — stats visually prominent.
+- No jargon without inline definition.
+- No auth, no login — fully public.
+
+## Component Example
+```tsx
+// Good — reads directly from wiki markdown
+import { getConceptBySlug } from '@/lib/wiki'
+
+export default async function ConceptPage({ params }) {
+  const concept = await getConceptBySlug(params.slug)
+  return <article>{concept.content}</article>
+}
+```
+
+## Content Helper Pattern
+All wiki-reading logic lives in `dashboard/lib/wiki.ts`.
+Components never read files directly — always go through lib functions.
