@@ -23,13 +23,12 @@ These two findings together suggest that women's lower salary outcomes partly or
 
 ## Policy Implications
 - Providing workers with information about peer salaries or market rates substantially closes the ask gap ([[roussille-2024]])
-- Pay transparency policies that reveal wage benchmarks (vertical or cross-firm transparency) address the information friction mechanism (see [[cullen-2024]])
+- Pay transparency policies that reveal wage benchmarks (vertical or cross-firm transparency) address the information friction mechanism
 - Interventions targeting self-assessment in schools may be needed, as the gap appears pre-labor market ([[exley-kessler-2022]])
 
 ## Linked Studies
 - [[exley-kessler-2022]]
 - [[roussille-2024]]
-- [[cullen-2024]]
 
 ## Last Updated
 April 2026 — Initial entry based on first ingestion batch.

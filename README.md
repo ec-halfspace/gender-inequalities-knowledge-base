@@ -140,7 +140,7 @@ git commit -m "ingest: add [paper title(s)]"
 | Component | Status |
 |---|---|
 | Repo structure | Set up |
-| Wiki | 18 studies, 6 concepts — first ingestion complete (April 2026) |
+| Wiki | 7 studies (full-text verified), 7 concepts — 13 studies queued pending PDF acquisition (April 2026) |
 | Dashboard | Not yet built |
 | Slides | Not yet generated |
 | Scripts | Not yet implemented |
