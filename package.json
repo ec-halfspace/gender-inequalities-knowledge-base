@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "scan:all": "ts-node scripts/scan_all.ts",
+    "scan:nber": "ts-node scripts/scan_nber.ts",
+    "scan:iza": "ts-node scripts/scan_iza.ts",
     "ingest": "ts-node scripts/ingest.ts",
     "lint:wiki": "ts-node scripts/lint_wiki.ts",
     "slides": "ts-node scripts/generate_slides.ts"

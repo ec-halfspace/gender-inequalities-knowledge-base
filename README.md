@@ -15,6 +15,9 @@ Sources (papers, reports, URLs) are dropped into `raw/` by a human. The AI agent
 ```
 raw/                  # Human drops sources here — never edited by the AI
   _to_ingest.md       # Queue of URLs/paths to process next
+  unfetchable.md      # Sources that failed extraction, with error type
+  pdfs/               # Local PDFs (git-ignored)
+  extracted/          # Extracted plain-text from PDFs (git-ignored)
 
 wiki/                 # Entirely written and maintained by the AI
   _index.md           # Master index of all concepts and studies
@@ -29,10 +32,17 @@ dashboard/            # Next.js public website reading wiki/ as content
 
 slides/               # Generated Reveal.js HTML decks
 
-scripts/              # CLI tools (TypeScript/Node.js)
-  ingest.ts           # Processes raw/_to_ingest.md and updates the wiki
+  scripts/              # CLI tools (TypeScript/Node.js)
+  scan_utils.ts       # Shared types, dedup helpers, --since parser
+  scan_all.ts         # Orchestrator: runs all sources, writes to _to_ingest.md
+  scan_nber.ts        # NBER source scanner (also runnable standalone)
+  scan_iza.ts         # IZA source scanner (also runnable standalone)
+  ingest.ts           # Extracts queued sources to raw/extracted/
   lint_wiki.ts        # Health-checks the wiki for missing fields, stale data
   generate_slides.ts  # Outputs a Reveal.js deck from wiki content
+
+scan.sh               # Shell wrapper for scripts/scan_all.ts
+ingest.sh             # Shell wrapper for scripts/ingest.ts
 
 .cursor/rules/        # AI agent rules (project conventions, schemas, tone)
 ```
@@ -41,13 +51,34 @@ scripts/              # CLI tools (TypeScript/Node.js)
 
 ## How to Ingest New Papers
 
+### Step 0 — (Optional) Discover new papers automatically
+
+```bash
+./scan.sh
+```
+
+Scans **NBER** and **IZA** for recent working papers matching gender-related keywords (`gender norms`, `gender inequality`, `gender gap`, `child penalty`, `gender wage gap`) and appends new PDF URLs to `raw/_to_ingest.md`. Already-ingested, already-queued, and unfetchable papers are automatically skipped across all sources.
+
+```bash
+./scan.sh --since=2024       # papers from January 2024 onwards
+./scan.sh --since=2025-09    # papers from September 2025 onwards
+# default: start of last year
+```
+
+You can also run a single source:
+```bash
+npm run scan:nber -- --since=2025
+npm run scan:iza  -- --since=2025
+```
+
+**Adding a new source** (e.g. World Bank): create `scripts/scan_worldbank.ts` exporting a `source: ScanSource` object, then add one import line to `scripts/scan_all.ts`.
+
 ### Step 1 — Queue your sources
 
-**From a URL** (journal abstract page or direct PDF link):
+**From a URL** (direct PDF link):
 ```
 # raw/_to_ingest.md
-https://www.aeaweb.org/articles?id=10.1257/jel.20160995
-https://nber.org/papers/w26345.pdf
+https://www.nber.org/system/files/working_papers/w34716/w34716.pdf
 ```
 
 **From a local PDF** — drop it into `raw/pdfs/` (git-ignored) and add the path:
@@ -63,17 +94,25 @@ One source per line. Lines starting with `#` are ignored.
 ./ingest.sh
 ```
 
-The script distinguishes three outcomes for each source:
+The script distinguishes two outcomes for each source:
 
 | Result | What happens |
 |---|---|
-| ✅ PDF fetched | Full text saved to `raw/extracted/<slug>.md` |
-| ⚠️ URL resolves but no PDF | Logged to `raw/unfetchable.md` — removed from queue |
-| 🔄 Network error / timeout | Left in `raw/_to_ingest.md` for retry |
+| ✅ PDF extracted | Full text saved to `raw/extracted/<slug>.md` |
+| ❌ Any failure | Logged to `raw/unfetchable.md` with error type — removed from queue |
 
-If a source lands in `raw/unfetchable.md` (e.g. a journal abstract page behind a paywall), download the PDF manually, place it in `raw/pdfs/`, and add the local path to `raw/_to_ingest.md` to retry.
+Failure types logged in `raw/unfetchable.md`:
 
-> **First run only:** if `node_modules/` is missing, `ingest.sh` runs `npm install` automatically.
+| Tag | Cause |
+|---|---|
+| `[NetworkError]` | DNS failure, timeout (15s), TLS error |
+| `[HTTP403]` / `[HTTP404]` / `[HTTP429]` | Paywall, missing page, rate-limited |
+| `[NoPDFError]` | URL resolves to HTML (abstract/landing page) |
+| `[PDFParseError]` | Corrupted, password-protected, or image-only PDF |
+
+If a source lands in `raw/unfetchable.md`, download the PDF manually, place it in `raw/pdfs/`, and add the local path to `raw/_to_ingest.md` to retry.
+
+> **First run only:** if `node_modules/` is missing, `ingest.sh` and `scan.sh` both run `npm install` automatically.
 
 ### Step 3 — Update the wiki
 
@@ -105,8 +144,13 @@ git commit -m "ingest: add [paper title(s)]"
 
 | Command | What it does |
 |---|---|
-| `./ingest.sh` | Full extraction workflow — checks deps, runs ingest, prints next step |
-| `npm run ingest` | Run the ingest script directly (same as `npx ts-node scripts/ingest.ts`) |
+| `./scan.sh` | Scan all sources (NBER + IZA) for new gender papers, queue in `_to_ingest.md` |
+| `./scan.sh --since=2025-06` | Same, limited to papers from June 2025 onwards (YYYY or YYYY-MM) |
+| `./ingest.sh` | Extract queued sources — saves full text to `raw/extracted/` |
+| `npm run scan:all` | Run all scanners directly |
+| `npm run scan:nber` | Run only the NBER scanner |
+| `npm run scan:iza` | Run only the IZA scanner |
+| `npm run ingest` | Run the ingest script directly |
 | `npm run lint:wiki` | Flag missing metadata, broken links, stale stats |
 | `npm run slides` | Generate a Reveal.js deck from wiki content |
 
@@ -140,7 +184,8 @@ git commit -m "ingest: add [paper title(s)]"
 | Component | Status |
 |---|---|
 | Repo structure | Set up |
-| Wiki | 3 studies (full-text verified), 3 concepts — ingested May 2026 (Cortés et al., Minni et al., Field et al.) |
+| `scan.sh` / `scripts/scan_all.ts` | Implemented — discovers new gender papers from NBER + IZA |
+| `ingest.sh` / `scripts/ingest.ts` | Implemented — extracts PDFs with typed error handling |
+| Wiki | Empty — ready for first ingestion |
 | Dashboard | Not yet built |
 | Slides | Not yet generated |
-| Scripts | Not yet implemented |

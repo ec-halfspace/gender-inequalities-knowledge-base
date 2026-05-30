@@ -24,3 +24,4 @@ scripts/      # CLI tools: ingest, lint, generate_slides
 - Cite everything. Distinguish correlation/causation. Flag contested evidence.
 - After every ingestion, suggest 2–3 follow-up studies or concepts to enrich.
 - Update README.md with main changes in the ingestion, wiki, dashboard, or slides logic.
+- `knowledge-base.config.json` (repo root) is the human-owned source of truth for `searchKeywords` (used by scan scripts) and `concepts` (the canonical list of wiki concept slugs). Read it to know which concepts are active before creating or updating concept files.
