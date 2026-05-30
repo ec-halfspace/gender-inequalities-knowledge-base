@@ -23,3 +23,4 @@ scripts/      # CLI tools: ingest, lint, generate_slides
 - Every ingestion must update: study file → concept files → `_index.md`.
 - Cite everything. Distinguish correlation/causation. Flag contested evidence.
 - After every ingestion, suggest 2–3 follow-up studies or concepts to enrich.
+- Update README.md with main changes in the ingestion, wiki, dashboard, or slides logic.

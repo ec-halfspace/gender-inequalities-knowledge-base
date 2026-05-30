@@ -1,45 +1,41 @@
 # Corporate Structure and Promotion
 
 ## Definition
-The gender promotion gap refers to the slower advancement of women through corporate hierarchies relative to equally or better performing male peers. This gap can arise from biased evaluation criteria, stereotyping about potential, strategic behavior by managers, or structural features of competitive promotion systems.
+How firms organize hierarchy, evaluate performance, and make promotion decisions—and who holds managerial authority—shapes gender gaps in pay and career progression beyond market-level factors.
 
 ## What the Evidence Says
-Benson, Li & Shue (2026) study 29,809 management-track employees at a large retail chain and find that women receive substantially lower "potential" ratings despite receiving higher current performance ratings. Potential ratings account for roughly half of the gender promotion gap. Women's lower potential ratings are inaccurate forecasts: women subsequently outperform male colleagues with equivalent potential scores. Two mechanisms are identified — strategic retention (managers rate talented women lower to keep them from competing for promotion) and stereotyping.
+[[minni-nguyen-sarsons-srebot-2026]] provides causal evidence that **individual middle managers** matter for within-firm gender inequality, not only firm-wide policies or CEO culture. Using cross-country expat rotations at a consumer-goods multinational (100+ countries), the authors isolate variation in managers' gender attitudes from their country of origin and birth cohort (WVS-based measure).
 
-Exley & Nielsen (2024) show that women's lower confidence ratings are "contagious" to evaluators: employers form overly pessimistic beliefs about women even when the confidence gap is expected and should be discounted by a rational Bayesian. Only an intervention explicitly facilitating Bayesian updating partially corrects this bias.
+Managers with more progressive gender attitudes narrow the gender pay gap among direct subordinates by 4.9 percentage points (roughly one-sixth of the 28% baseline gap). The effect is **persistent** after the manager rotates out, indicating lasting changes in promotion practices rather than temporary pay adjustments. About half the gap narrowing comes from promoting women to higher **work levels** (WL1–WL6 hierarchy); lateral reassignments play a secondary role.
 
-The gender gap in confidence, which feeds into evaluators' perceptions, is documented as large and persistent ([[exley-kessler-2022]]). Women's lower self-assessments are taken at face value by evaluators and compound existing structural disadvantages.
+Critically, effects **spill over** through the org chart: local peer managers who interact with progressive expats, and local managers who reported to them, subsequently narrow gaps in their own teams—at roughly half the direct effect magnitude. This supports cultural transmission of managerial practices, not just direct favoritism by the expat.
 
-The role of peer networks in the management pipeline is documented by Hampole, Truffa & Wong ([[hampole-truffa-wong-2026]]). Using quasi-random assignment of MBA students to sections, they show that a higher share of female section peers causally increases women's likelihood of reaching senior management by 8.4% per standard deviation — a 26% reduction in the gender gap. The mechanism is partly informational: female peers help women identify and sort into female-friendly firms where advancement is more feasible. Effects are largest in male-dominated industries where informal network exclusion is most severe.
+Office-level aggregates confirm broader diffusion: greater exposure to progressive expat norms correlates with narrower pay and promotion gaps even among employees never directly managed by an expat. Brazil employer-employee data (RAIS) echo these patterns correlatively.
 
-At the macro level, Blau & Kahn (2017) document that occupation and industry remain the largest single contributors to the gender pay gap, accounting for a substantial share even after controlling for human capital. This reflects both segregation and within-occupation pay gaps driven partly by promotion barriers.
+Effects are strongest where destination-country norms are most conservative, suggesting managers from egalitarian backgrounds can shift practices where local norms constrain women most. Women's gains do not appear to come at men's expense in pay levels.
+
+**Contested/limited:** The Brazil analysis is correlational; the WVS proxy captures a bundle of cultural traits, though results survive extensive controls.
 
 ## Key Statistics
-- Women receive substantially lower potential ratings despite higher performance ratings (Benson, Li & Shue 2026)
-- Differences in potential ratings account for ~50% of the gender promotion gap (Benson, Li & Shue 2026)
-- Women subsequently outperform male colleagues given the same potential rating — ratings are biased, not accurate (Benson, Li & Shue 2026)
-- Evaluators' beliefs about women are overly pessimistic when women have lower confidence, even when the evaluator knows about the confidence gap (Exley & Nielsen 2024)
-- Occupation and industry differences explain the largest share of the gender pay gap in US data (Blau & Kahn 2017)
+- Baseline gender pay gap among teams receiving expat managers: ~28% — [[minni-nguyen-sarsons-srebot-2026]]
+- 1 SD more progressive manager → 4.9 pp pay gap reduction (during and after exposure) — [[minni-nguyen-sarsons-srebot-2026]]
+- Women 4.8 pp more likely promoted under progressive expat managers — [[minni-nguyen-sarsons-srebot-2026]]
+- Optimal counterfactual manager-country matching would narrow gaps an additional 36% — [[minni-nguyen-sarsons-srebot-2026]]
+- Brazil: 3% smaller pay gap, 0.7 pp higher female managerial share per 1 SD expat norm progressiveness — [[minni-nguyen-sarsons-srebot-2026]]
 
 ## Mechanisms
-- **Stereotype-based evaluation**: potential ratings draw on stereotypes about gender and leadership fit rather than objective forecasts
-- **Strategic retention**: managers may underrate high-potential women to prevent losing them to other units or firms
-- **Confidence contagion**: women's lower self-assessments are transmitted to evaluators who fail to correct for them
-- **Structural barriers**: high-skill occupations often reward continuous, non-linear careers — penalizing anyone who takes flexibility (disproportionately women post-children)
+- **Promotion decisions:** standardized performance assessments and manager recommendations drive work-level and salary-grade advancement ([[minni-nguyen-sarsons-srebot-2026]]).
+- **Talent reallocation:** progressive managers identify and promote female talent previously overlooked; some evidence of lateral moves within functions.
+- **Cultural diffusion:** informal peer interaction (lunches, observation of management style) transmits practices horizontally and vertically down the hierarchy.
+- **Persistence:** post-rotation promotion gains imply local managers adopt changed evaluation norms.
 
 ## Policy Implications
-- Structured, objective criteria for potential assessments reduce room for stereotyping
-- Blind evaluation processes can partially offset confidence contagion
-- Providing evaluators with explicit Bayesian reasoning tools helps correct for known confidence gaps (Exley & Nielsen 2024 — study queued)
-- Internal pay audits and transparency in promotion criteria create accountability for disparities
+- Cross-border manager rotations may be a lever for reducing gender gaps, especially when assigning egalitarian managers to conservative offices (negative assortative matching).
+- Middle managers—not just top leadership—are critical nodes for workplace culture change.
+- Multinationals may unintentionally (or intentionally) serve as conduits for gender-related norms across borders.
 
 ## Linked Studies
-- [[exley-kessler-2022]]
-- [[hampole-truffa-wong-2026]]
-- Benson, Li, Shue (2026) — queued in `raw/_to_ingest.md`
-- Exley & Nielsen (2024) — queued in `raw/_to_ingest.md`
-- Blau & Kahn (2017) — queued in `raw/_to_ingest.md`
-- Blau (2025) — queued in `raw/_to_ingest.md`
+- [[minni-nguyen-sarsons-srebot-2026]]
 
 ## Last Updated
-April 2026 — [[hampole-truffa-wong-2026]] added (MBA peer effects on senior management).
+2026-05-30 — Added from Minni et al. (2026) expat manager rotation study.

@@ -2,20 +2,43 @@ import fs from 'fs'
 import path from 'path'
 import pdfParse from 'pdf-parse'
 
-const INGEST_FILE   = path.resolve('raw/_to_ingest.md')
-const EXTRACTED_DIR = path.resolve('raw/extracted')
-const UNFETCHABLE   = path.resolve('raw/unfetchable.md')
+const INGEST_FILE    = path.resolve('raw/_to_ingest.md')
+const EXTRACTED_DIR  = path.resolve('raw/extracted')
+const UNFETCHABLE    = path.resolve('raw/unfetchable.md')
+const FETCH_TIMEOUT_MS = 15_000
+const MIN_TEXT_LENGTH  = 200
 
 // ---------------------------------------------------------------------------
-// Errors
+// Error classes
 // ---------------------------------------------------------------------------
 
-/** Thrown when a URL resolves but returns no PDF — not a transient failure. */
-class NoPDFError extends Error {
-  constructor(public readonly source: string, reason: string) {
-    super(reason)
-    this.name = 'NoPDFError'
+/** DNS failure, connection refused, TLS error, timeout. */
+class NetworkError extends Error {
+  name = 'NetworkError'
+  constructor(reason: string) { super(reason) }
+}
+
+/** Server responded with a non-2xx status code. name is e.g. "HTTP403". */
+class HTTPError extends Error {
+  name: string
+  constructor(public readonly status: number, url: string) {
+    super(`HTTP ${status} fetching ${url}`)
+    this.name = `HTTP${status}`
   }
+}
+
+/** URL resolved successfully but the response is not a PDF. */
+class NoPDFError extends Error {
+  name = 'NoPDFError'
+  constructor(contentType: string) {
+    super(`URL resolved to "${contentType}" — not a PDF. Download the paper manually and add the local path (raw/pdfs/...) to re-ingest.`)
+  }
+}
+
+/** PDF was fetched but could not be parsed, or contains no usable text. */
+class PDFParseError extends Error {
+  name = 'PDFParseError'
+  constructor(reason: string) { super(reason) }
 }
 
 // ---------------------------------------------------------------------------
@@ -39,35 +62,76 @@ function deriveSlug(source: string): string {
   }
 }
 
+/**
+ * Returns a slug that does not collide with an existing file from a different
+ * source. If the base slug is already taken by the same source, it is reused
+ * (safe overwrite). If taken by a different source, appends -2, -3, …
+ */
+function resolveSlug(baseSlug: string, dir: string, source: string): { slug: string; collided: boolean } {
+  let slug = baseSlug
+  let counter = 2
+  for (;;) {
+    const candidate = path.join(dir, `${slug}.md`)
+    if (!fs.existsSync(candidate)) return { slug, collided: false }
+    const firstLine = fs.readFileSync(candidate, 'utf-8').split('\n')[0]
+    const existingSource = firstLine.replace(/^# Source:\s*/, '').trim()
+    if (existingSource === source) return { slug, collided: false }
+    slug = `${baseSlug}-${counter++}`
+  }
+}
+
+async function parsePDF(buffer: Buffer, context: string): Promise<string> {
+  let data: { text: string }
+  try {
+    data = await pdfParse(buffer)
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    throw new PDFParseError(`PDF parsing failed (${context}): ${msg}`)
+  }
+  if (!data.text || data.text.trim().length < MIN_TEXT_LENGTH) {
+    throw new PDFParseError(
+      `Extracted text is empty or too short (${data.text?.trim().length ?? 0} chars) — ` +
+      `likely a scanned image PDF with no text layer (${context})`
+    )
+  }
+  return data.text
+}
+
 // ---------------------------------------------------------------------------
 // Fetching & parsing
 // ---------------------------------------------------------------------------
 
 async function fromURL(url: string): Promise<string> {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`)
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
 
-  const contentType = res.headers.get('content-type') ?? ''
-
-  if (contentType.includes('application/pdf')) {
-    const buffer = Buffer.from(await res.arrayBuffer())
-    const data = await pdfParse(buffer)
-    return data.text
+  let res: Response
+  try {
+    res = await fetch(url, { signal: controller.signal })
+  } catch (err) {
+    const isAbort = err instanceof Error && err.name === 'AbortError'
+    throw new NetworkError(
+      isAbort
+        ? `Timed out after ${FETCH_TIMEOUT_MS / 1000}s`
+        : (err instanceof Error ? err.message : String(err))
+    )
+  } finally {
+    clearTimeout(timer)
   }
 
-  // URL resolved but is not a PDF — this is a definitive dead end for this URL.
-  throw new NoPDFError(
-    url,
-    `URL resolved to "${contentType.split(';')[0].trim()}" — not a PDF. ` +
-    `Download the paper manually and add the local path (raw/pdfs/...) to re-ingest.`
-  )
+  if (!res.ok) throw new HTTPError(res.status, url)
+
+  const contentType = (res.headers.get('content-type') ?? '').split(';')[0].trim()
+  if (!contentType.includes('application/pdf')) throw new NoPDFError(contentType)
+
+  const buffer = Buffer.from(await res.arrayBuffer())
+  return parsePDF(buffer, url)
 }
 
 async function fromLocalPDF(filePath: string): Promise<string> {
   if (!fs.existsSync(filePath)) throw new Error(`File not found: ${filePath}`)
   const buffer = fs.readFileSync(filePath)
-  const data = await pdfParse(buffer)
-  return data.text
+  return parsePDF(buffer, filePath)
 }
 
 async function extract(source: string): Promise<string> {
@@ -98,7 +162,7 @@ function saveUnfetchable(map: Map<string, string>): void {
   const lines = [
     '# Unfetchable sources',
     '',
-    'These URLs could not be retrieved as PDFs. They will not be retried automatically.',
+    'These sources could not be retrieved as PDFs. They will not be retried automatically.',
     'To ingest them: download the PDF manually, place it in `raw/pdfs/`, and add the',
     'local path to `raw/_to_ingest.md`.',
     '',
@@ -133,54 +197,48 @@ async function main() {
 
   const unfetchable = loadUnfetchable()
   let succeeded = 0
-  const retryLater: string[]  = []  // transient failures — keep in queue
-  const noPDF: string[]       = []  // definitive — no PDF at this URL
+  const failed: string[] = []
 
   for (const source of sources) {
     process.stdout.write(`[ingest] Processing: ${source} ... `)
     try {
-      const slug = deriveSlug(source)
+      const baseSlug = deriveSlug(source)
       const text = await extract(source)
+
+      const { slug, collided } = resolveSlug(baseSlug, EXTRACTED_DIR, source)
+      if (collided) {
+        console.warn(`\n[ingest] ⚠  Slug collision: "${baseSlug}" already used by a different source. Writing as "${slug}".`)
+      }
+
       const outPath = path.join(EXTRACTED_DIR, `${slug}.md`)
       fs.writeFileSync(outPath, `# Source: ${source}\n\n${text}`)
       console.log(`done → raw/extracted/${slug}.md`)
       succeeded++
     } catch (err) {
-      if (err instanceof NoPDFError) {
-        const reason = err.message
-        console.log(`NO PDF: ${reason}`)
-        noPDF.push(source)
-        unfetchable.set(source, reason)
-      } else {
-        const message = err instanceof Error ? err.message : String(err)
-        console.log(`FAILED (will retry): ${message}`)
-        retryLater.push(source)
-      }
+      const keyword = err instanceof Error ? err.name : 'UnknownError'
+      const message = err instanceof Error ? err.message : String(err)
+      const reason = `[${keyword}] ${message}`
+      console.log(`FAILED: ${reason}`)
+      failed.push(source)
+      unfetchable.set(source, reason)
     }
   }
 
-  // Persist unfetchable list
+  // Persist unfetchable list (all failures end up here)
   saveUnfetchable(unfetchable)
 
-  // Clear queue — keep only transient failures for retry
-  const remaining = retryLater.length > 0
-    ? `# Transient failures — retry these:\n${retryLater.join('\n')}\n`
-    : ''
-  fs.writeFileSync(INGEST_FILE, remaining)
+  // Always clear the queue entirely
+  fs.writeFileSync(INGEST_FILE, '')
 
   // Summary
   console.log('')
-  console.log(`[ingest] Extracted:    ${succeeded} source(s) → raw/extracted/`)
-  if (retryLater.length > 0) {
-    console.log(`[ingest] Retry later:  ${retryLater.length} (kept in raw/_to_ingest.md)`)
-  }
-  if (noPDF.length > 0) {
-    console.log(`[ingest] ⚠️  No PDF:   ${noPDF.length} source(s) — logged in raw/unfetchable.md`)
+  console.log(`[ingest] Extracted:   ${succeeded} source(s) → raw/extracted/`)
+  if (failed.length > 0) {
+    console.log(`[ingest] Failed:      ${failed.length} source(s) — logged in raw/unfetchable.md`)
     console.log('')
-    console.log('         These URLs resolve but do not serve a PDF. No wiki entries')
-    console.log('         will be created for them. Download the PDFs manually and')
-    console.log('         re-ingest via raw/pdfs/ to include them in the knowledge base.')
-    noPDF.forEach(s => console.log(`           • ${s}`))
+    console.log('         To ingest them: download the PDFs manually, place in raw/pdfs/,')
+    console.log('         and add the local path to raw/_to_ingest.md.')
+    failed.forEach(s => console.log(`           • ${s}`))
   }
   if (succeeded > 0) {
     console.log('')

@@ -1,40 +1,41 @@
 # Gender Norms and Beliefs
 
 ## Definition
-Gender norms are socially shared expectations about the appropriate roles, behaviors, and traits of men and women. Beliefs (or stereotypes) are cognitive representations of these norms — often inaccurate or overstated — held by individuals and institutions. Both norms and beliefs can constrain women's labor market choices and outcomes independently of actual productivity differences.
+Gender norms are shared expectations about appropriate behavior for men and women. Economists distinguish **internalized norms** (preferences and beliefs embedded in identity) from **external norms** (peer pressure, conformity, and coordination pressures from others' expected behavior).
 
 ## What the Evidence Says
-Beliefs about gender differences are often larger than actual differences. Exley, Hauser, Moore & Pezzuto (2025) document, across 15 studies with nearly 9,000 participants, that people believe women are more generous and more equality-oriented than men. Critically, this believed gender gap is largely inaccurate relative to actual behavior and is driven by associative memory mechanisms rather than accurate inference from experience.
+Three recent syntheses and an empirical study converge on norms as active—not merely background—determinants of labor market inequality.
 
-Norms about maternal employment can be misperceived and are consequential. Hermes et al. ([[hermes-et-al-2024]]) conduct a field experiment in Germany and find that over 70% of mothers incorrectly believe the local gender norm is more conservative than it actually is. Correcting this misperception significantly shifts mothers' own employment attitudes toward more liberal views — and specifically shifted attitudes strongly predict actual labor supply increases one year later.
+[[cortes-hwang-pan-schonberg-2026]] provides a unified labor-market framework: internalized norms shape utility directly (e.g. identity costs of deviating from prescribed roles), while external norms create penalties for non-conformity and can produce coordination failures and pluralistic ignorance. Descriptive evidence shows attitudes liberalizing globally but unevenly; conservative views correlate with lower female labor force participation and larger child penalties, though these cross-country patterns are associational.
 
-The persistence of gender norms is evident in the intergenerational transmission of child penalties: daughters raised in traditional families incur larger child penalties themselves, with the effect driven by the maternal grandparents' work history — consistent with female gender identity being shaped during childhood ([[kleven-landais-sogaard-2019]]).
+[[field-mckelway-voena-2026]] emphasizes the **male breadwinner norm** as the foundational division-of-labor expectation across societies. Norms transmit through families, peers, teachers, media, workplace relationships, and multinational diffusion. Causal evidence remains challenging; misperceived social norms (believing others are more conservative than they are) can suppress behavior even when private views are egalitarian.
 
-Historical evidence shows that even after controlling for human capital and occupation, a pay gap remains, consistent with discrimination and persistent norms about appropriate roles for women (Blau & Kahn 2017).
+[[minni-nguyen-sarsons-srebot-2026]] offers causal workplace evidence: managers' inherited gender attitudes (proxied by WVS country-cohort averages) persistently narrow gender pay gaps, primarily through promotions, and spill over to peer and subordinate managers—demonstrating **oblique transmission** outside the family.
+
+**Consensus:** Norms persist and evolve slowly but are not immutable; policies, media, role models, and workplace exposure can shift them. **Debate:** Which norm dimensions change fastest (work vs. caregiving), who the relevant reference group is for each norm, and how to design interventions that coordinate groups rather than isolate deviants.
 
 ## Key Statistics
-- >70% of German mothers misperceive the local gender norm as more conservative than it is [[hermes-et-al-2024]]
-- Correcting norm misperceptions increases mothers' probability of planning to work more hours within one year [[hermes-et-al-2024]]
-- Believed gender gap in generosity: robust across 15 studies, 8,979 participants, but largely inaccurate (Exley, Hauser, Moore & Pezzuto 2025)
+- Eastern Asia: share agreeing "men make better political leaders" fell 58% → 47% (1994–2022 WVS) — [[cortes-hwang-pan-schonberg-2026]]
+- Poorest vs. wealthiest countries: ~70% vs. ~10% agree men should have job priority when jobs are scarce (WVS 2017–2022) — [[field-mckelway-voena-2026]]
+- 1 SD more progressive manager attitudes → 4.9 pp smaller gender pay gap (18% of baseline), persisting after rotation — [[minni-nguyen-sarsons-srebot-2026]]
 
 ## Mechanisms
-- Norms create "social license" constraints: women internalize conservative employment expectations, reducing labor supply below preferred levels
-- Misperceptions of norms amplify their constraining effect; information can realign beliefs with actual norms
-- Stereotypes about women's traits (generosity, risk aversion, competitiveness) are used by evaluators even when inaccurate, contributing to discrimination in hiring and promotion
-- Intergenerational transmission: children raised in norm-traditional environments carry these norms forward
+- **Vertical transmission:** parents socializing children (Bisin & Verdier framework reviewed in [[cortes-hwang-pan-schonberg-2026]]).
+- **Horizontal/oblique transmission:** peers, teachers, media, and managers as role models ([[cortes-hwang-pan-schonberg-2026]], [[minni-nguyen-sarsons-srebot-2026]]).
+- **Identity utility:** deviating from prescribed gender roles carries psychological cost (Akerlof & Kranton) — [[cortes-hwang-pan-schonberg-2026]].
+- **Coordination/external pressure:** stigma for first movers; paternity leave quotas can serve as coordination devices — [[cortes-hwang-pan-schonberg-2026]].
+- **Misperceived norms:** private views more egalitarian than perceived social expectations — [[field-mckelway-voena-2026]].
 
 ## Policy Implications
-- Information campaigns correcting misperceptions of gender norms can shift attitudes and labor supply ([[hermes-et-al-2024]])
-- Evaluators should be alerted to the inaccuracy of believed gender differences to avoid stereotyping (Exley, Hauser, Moore & Pezzuto 2025 — study queued)
-- Childcare and paternity leave reforms that visibly change behavior can shift norms over time
+- Target **groups and networks**, not just individuals, to avoid leaving early adopters exposed to social penalties ([[cortes-hwang-pan-schonberg-2026]]).
+- Non-transferable paternity leave, pay transparency, and media exposure show evidence of norm shifting ([[cortes-hwang-pan-schonberg-2026]]).
+- Manager rotations across cultural contexts may transmit egalitarian practices within multinationals ([[minni-nguyen-sarsons-srebot-2026]]).
+- Legal reforms and economic development interact bidirectionally with norms; legal change alone may be insufficient without awareness ([[field-mckelway-voena-2026]]).
 
 ## Linked Studies
-- [[hermes-et-al-2024]]
-- [[dupas-et-al-2025]]
-- [[kleven-landais-sogaard-2019]]
-- Exley, Hauser, Moore & Pezzuto (2025) — queued in `raw/_to_ingest.md`
-- Blau & Kahn (2017) — queued in `raw/_to_ingest.md`
-- Exley & Nielsen (2024) — queued in `raw/_to_ingest.md`
+- [[cortes-hwang-pan-schonberg-2026]]
+- [[field-mckelway-voena-2026]]
+- [[minni-nguyen-sarsons-srebot-2026]]
 
 ## Last Updated
-April 2026 — [[dupas-et-al-2025]] added (implicit beliefs about women's credibility manifest in seminar interruption patterns).
+2026-05-30 — Initial synthesis from three NBER working papers (w34716, w34782, w34832).
