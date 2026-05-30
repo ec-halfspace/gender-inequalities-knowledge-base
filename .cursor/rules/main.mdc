@@ -20,8 +20,30 @@ scripts/      # CLI tools: ingest, lint, generate_slides
 
 ## Core Rules
 - `raw/` → human only. `wiki/` → LLM only. Never reverse this.
-- Every ingestion must update: study file → concept files → `_index.md`.
 - Cite everything. Distinguish correlation/causation. Flag contested evidence.
 - After every ingestion, suggest 2–3 follow-up studies or concepts to enrich.
 - Update README.md with main changes in the ingestion, wiki, dashboard, or slides logic.
 - `knowledge-base.config.json` (repo root) is the human-owned source of truth for `searchKeywords` (used by scan scripts) and `concepts` (the canonical list of wiki concept slugs). Read it to know which concepts are active before creating or updating concept files.
+
+## Wiki Update Workflow
+
+When asked to process `raw/extracted/` and update the wiki, follow these steps **in order**:
+
+### Step 1 — Write study files
+For each extracted file in `raw/extracted/`, create or update the corresponding `wiki/studies/<slug>.md`.
+
+### Step 2 — Propose new concepts (MANDATORY — do not skip)
+After reading all extracted papers, identify concepts that emerge from the findings but are **not already listed** in `knowledge-base.config.json` → `concepts`.
+
+Present the candidates to the user using the AskQuestion tool with `allow_multiple: true`. Each option should include:
+- The proposed slug (e.g. `pay-transparency`)
+- A one-sentence description of what the concept covers
+
+**Do not create any concept files yet.** Wait for the user's response.
+
+### Step 3 — Update knowledge-base.config.json
+Add every accepted concept slug to the `concepts` array in `knowledge-base.config.json`. Do not add rejected ones.
+
+### Step 4 — Write concept files and update the index
+- Create or update `wiki/concepts/<slug>.md` **only for concepts in `knowledge-base.config.json`** (i.e. pre-existing accepted concepts plus newly accepted ones from Step 3).
+- Update `wiki/_index.md`.
